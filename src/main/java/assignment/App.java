@@ -5,151 +5,131 @@ import java.util.concurrent.ScheduledThreadPoolExecutor;
 
 public class App {
     public static void main(String[] args) {
+
+        //Intr-o zi, o fetita mica de 7 ani, cu par roscat si iubitoare de animale,
+        // a intrat impreuna cu tatal ei inalt intr-un adapost de animale,
+        // pentru a adopta un animal.
+        Adopter fetita = new PermanentAdopter();
+        fetita.setName("Fetita");
+        fetita.setAge(7);
+        fetita.setHeight(1.2f);
+        fetita.setHairColor("Red");
+        fetita.setAvailableMoney(5000);
+
+        //Fetita s-a indragostit de un catel, care era o corcitura de labrador.
+        //Cainele, era foarte nefericit, slab si nu voia sa manance.
         Dog dog = new Dog();
-        dog.setName("Buddy");
-        dog.setAge(10);
-        dog.setWeight(15);
-        dog.setFavoriteFood("Buddy's favorite food");
-        dog.setFavoriteRecreationalActivity("Buddy's favorite recreational activity.");
-        dog.setHealthLevel(7);
-        dog.setHungerLevel(5);
-        dog.setStateOfMindLevel(9);
+        dog.setBreed("Labrador corcitura");
+        dog.setAge(5);
+        dog.setStateOfMindLevel(1);
+        dog.setWeight(2);
+        dog.setHungerLevel(0);
+        dog.setHealthLevel(5);
 
-        dog.sleep(); dog.eat(); dog.play();
+        System.out.println("Dog hunger level : " + dog.getHungerLevel());
+        System.out.println("Dog health level : " + dog.getHealthLevel());
+        System.out.println("Dog state of mind level : " + dog.getStateOfMindLevel());
+        System.out.println("Dog weight : " + dog.getWeight());
 
-        Cat cat = new Cat();
-        cat.setName("Toto");
-        cat.setAge(5);
-        cat.setWeight(7);
-        cat.setFavoriteFood("Toto's favorite food");
-        cat.setFavoriteRecreationalActivity("Toto's favorite recreational activity.");
-        cat.setHealthLevel(8);
-        cat.setHungerLevel(8);
-        cat.setStateOfMindLevel(10);
+        //Fetita l-a adoptat si i-a pus un nume frumos.
+        fetita.adoptAnimal(dog, "Lucky");
 
-        cat.sleep(); cat.eat(); cat.play();
+        //Cainele a fost foarte fricos la inceput, asa ca fetita il hranea
+        //cu mancare pentru catei. Dupa catva timp, catelul, in varsta de cativa ani,
+        // a inceput sa ia in greutate, si a inceput sa se simta mai energic.
+        //Fetita a inceput sa se joace cu el, iar pe masura ce o facea tot mai mult,
+        // catelul a inceput sa fie tot mai sanatos, sa arate tot mai bine.
 
-        Duck duck = new Duck();
-        duck.sleep(); duck.eat(); duck.play();
+        DogFood dogFood = new DogFood();
+        dogFood.setName("DogFood");
+        dogFood.setPrice(50);
+        dogFood.setExpirationDate(new Date("10/10/2030"));
+        dogFood.setQuantity(1000);
+        dogFood.setStockAvailability(10);
+        dogFood.setCalories(300);
 
-        DryAnimalFood dryAnimalFood = new DryAnimalFood();
-        dryAnimalFood.setExpirationDate(new Date("07/07/2026"));
-        dryAnimalFood.setPrice(100);
-        dryAnimalFood.isExpired();
-        dryAnimalFood.setStockAvailability(1);
-        dryAnimalFood.isAvailable();
-        dryAnimalFood.displayInfo();
+        for(int i=0; i <= 15; i++)
+        {
+            fetita.feedAnimal(dogFood);
+            dog.eat(dogFood);
+            fetita.playWithAnimal(dog);
+            dog.play();
+        }
 
-        WetAnimalFood wetAnimalFood = new WetAnimalFood();
-        wetAnimalFood.setExpirationDate(new Date("03/02/2020"));
-        wetAnimalFood.setPrice(50);
-        wetAnimalFood.isExpired();
-        wetAnimalFood.setStockAvailability(9);
-        wetAnimalFood.isAvailable();
-        wetAnimalFood.displayInfo();
-
-        TemporaryAdopter temporaryAdopter = new TemporaryAdopter();
-        temporaryAdopter.setName("John");
-        temporaryAdopter.setAvailableMoney(200);
-        temporaryAdopter.adoptAnimal();
-        temporaryAdopter.feedAnimal();
-        temporaryAdopter.playWithAnimal();
-
-        PermanentAdopter permanentAdopter = new PermanentAdopter();
-        permanentAdopter.setName("Jack");
-        permanentAdopter.setAvailableMoney(300);
-        permanentAdopter.adoptAnimal();
-        permanentAdopter.feedAnimal();
-        permanentAdopter.playWithAnimal();
-
-        InternVet internVet = new InternVet();
-        internVet.setName("Mary");
-        internVet.setSpecialization("canine");
-        internVet.consultAnimal();
-
-        SeniorVet seniorVet = new SeniorVet();
-        seniorVet.setName("Anna");
-        seniorVet.setSpecialization("feline");
-        seniorVet.consultAnimal();
-
-        IndoorRecreationalActivity indoorRecreationalActivity = new IndoorRecreationalActivity();
-        indoorRecreationalActivity.setName("Indoor fetch");
-        indoorRecreationalActivity.startActivity();
-
-        OutdoorRecreationalActivity outdoorRecreationalActivity = new OutdoorRecreationalActivity();
-        outdoorRecreationalActivity.setName("Obstacle course");
-        outdoorRecreationalActivity.startActivity();
+        System.out.println("Dog hunger level : " + dog.getHungerLevel());
+        System.out.println("Dog health level : " + dog.getHealthLevel());
+        System.out.println("Dog state of mind level : " + dog.getStateOfMindLevel());
+        System.out.println("Dog weight : " + dog.getWeight());
 
 
-        System.out.println("Dog health level before going to intern (canine) vet : " + dog.getHealthLevel());
-        dog.goToVet(internVet);
-        System.out.println("Dog health level after going to intern (canine) vet : " + dog.getHealthLevel());
-        System.out.println("Dog health level before going to senior (feline) vet : " + dog.getHealthLevel());
-        dog.goToVet(seniorVet);
-        System.out.println("Dog health level after going to senior (feline) vet : " + dog.getHealthLevel());
-        System.out.println("Cat health level before going to intern (canine) vet : " + cat.getHealthLevel());
-        cat.goToVet(internVet);
-        System.out.println("Cat health level after going to intern (canine) vet : " + cat.getHealthLevel());
-        System.out.println("Cat health level before going to senior (feline) vet : " + cat.getHealthLevel());
-        cat.goToVet(seniorVet);
-        System.out.println("Cat health level after going to senior (feline) vet : " + cat.getHealthLevel());
-        System.out.println("Duck health level before going to intern vet : " + duck.getHealthLevel());
-        duck.goToVet(internVet);
-        System.out.println("Duck health level after going to intern vet : " + duck.getHealthLevel());
-        System.out.println("Duck health level before going to senior vet : " + duck.getHealthLevel());
-        duck.goToVet(seniorVet);
-        System.out.println("Duck health level after going to senior vet : " + duck.getHealthLevel());
+        //Intr-o zi fetita l-a dus la veterniar, care i-a facut vaccinurile periodice
+        // si deparazitare. Catelului i-a fost foarte frica de veterniar
+        // si inainte ca acesta sa ii aplice tratamentul medical, dar dupa a primit tratamentul,
+        // i-a fost si mai frica.
 
-        System.out.println("Cat health level before eating wet food : " + cat.getHealthLevel());
-        System.out.println("Cat hunger level before eating wet food : " + cat.getHungerLevel());
-        cat.eat(wetAnimalFood);
-        System.out.println("Cat health level after eating wet food : " + cat.getHealthLevel());
-        System.out.println("Cat hunger level after eating wet food : " + cat.getHungerLevel());
+        Vet vet = new SeniorVet();
+        vet.setName("Anna");
+        vet.setSpecialization("canine");
 
+        dog.decreaseStateOfMindLevel();
 
-        System.out.println("Cat health level before eating dry food : " + cat.getHealthLevel());
-        System.out.println("Cat hunger level before eating dry food : " + cat.getHungerLevel());
-        cat.eat(dryAnimalFood);
-        System.out.println("Cat health level after eating dry food : " + cat.getHealthLevel());
-        System.out.println("Cat hunger level after eating dry food : " + cat.getHungerLevel());
+        dog.goToVet(vet);
 
+        dog.decreaseStateOfMindLevel();
 
-        System.out.println("Dog health level before eating wet food : " + dog.getHealthLevel());
-        System.out.println("Dog hunger level before eating wet food : " + dog.getHungerLevel());
-        dog.eat(dryAnimalFood);
-        System.out.println("Dog health level after eating wet food : " + dog.getHealthLevel());
-        System.out.println("Dog hunger level after eating wet food : " + dog.getHungerLevel());
+        System.out.println("Dog hunger level : " + dog.getHungerLevel());
+        System.out.println("Dog health level : " + dog.getHealthLevel());
+        System.out.println("Dog state of mind level : " + dog.getStateOfMindLevel());
+        System.out.println("Dog weight : " + dog.getWeight());
 
-        System.out.println("Dog health level before eating dry food : " + dog.getHealthLevel());
-        System.out.println("Dog hunger level before eating dry food : " + dog.getHungerLevel());
-        dog.eat(wetAnimalFood);
-        System.out.println("Dog health level after eating dry food : " + dog.getHealthLevel());
-        System.out.println("Dog hunger level after eating dry food : " + dog.getHungerLevel());
+        //Dupa ce fetita l-a hranit pe catel cu hrana umeda pentru ceva timp,
+        //acesta s-a ingrasat asa ca a trebuit sa ii schimbe hrana cu un tip de hrana speciala
+        // pentru catei, care era mai putin calorica.
 
+        AnimalFood lowCalorieDogFood = new LowCalorieDogFood();
+        lowCalorieDogFood.setName("LowCalorieDogFood");
+        lowCalorieDogFood.setPrice(100);
+        lowCalorieDogFood.setExpirationDate(new Date("10/10/2030"));
+        lowCalorieDogFood.setQuantity(500);
+        lowCalorieDogFood.setStockAvailability(9);
+        lowCalorieDogFood.setCalories(150);
 
-        System.out.println("Dry food stock availability : " + dryAnimalFood.getStockAvailability());
-        System.out.println("Temporary adopter available money before feeding dry food : " + temporaryAdopter.getAvailableMoney());
-        temporaryAdopter.feedAnimal(dryAnimalFood);
-        System.out.println("Temporary adopter available money after feeding dry food : " + temporaryAdopter.getAvailableMoney());
-        System.out.println("Dry food stock availability : " + dryAnimalFood.getStockAvailability());
+        //Pentru a-l face sa slabeasca, fetita avea rutina aceasta cu catelul, aproape zilnic:
+        //
+        //- Dupa trezire, ii dadea de mancare, cu acea mancare speciala si il scotea la plimbare.
+        // Ajungeau acasa, catelul se culca, fetita facea teme.
+        // Catelul se trezea, si fetita se juca cu mingea cu el in gradina.
+        // Seara fetita il mai scotea inca o data pe catel afara la plimbare,
+        // si pe urma catelul manca din nou si se culca.
+        //
+        //Cu rutina aceasta, fetita a reusit sa ii tina sub control nevoile si greutatea catelului.
 
-        System.out.println("Wet food stock availability : " + wetAnimalFood.getStockAvailability());
-        System.out.println("Temporary adopter available money before feeding wet food : " + temporaryAdopter.getAvailableMoney());
-        temporaryAdopter.feedAnimal(wetAnimalFood);
-        System.out.println("Temporary adopter available money after feeding wet food : " + temporaryAdopter.getAvailableMoney());
-        System.out.println("Wet food stock availability : " + wetAnimalFood.getStockAvailability());
+        for(int i=0; i<=15; i++)
+        {
+            fetita.feedAnimal(lowCalorieDogFood);
+            dog.eat(lowCalorieDogFood);
 
+            dog.walk();
+            fetita.goForAWalkWithAnimal();
 
-        System.out.println("Dry food stock availability : " + dryAnimalFood.getStockAvailability());
-        System.out.println("Permanent adopter available money before feeding dry food : " + permanentAdopter.getAvailableMoney());
-        permanentAdopter.feedAnimal(dryAnimalFood);
-        System.out.println("Temporary adopter available money after feeding dry food : " + permanentAdopter.getAvailableMoney());
-        System.out.println("Dry food stock availability : " + dryAnimalFood.getStockAvailability());
+            dog.sleep();
 
-        System.out.println("Wet food stock availability : " + wetAnimalFood.getStockAvailability());
-        System.out.println("Permanent adopter available money before feeding wet food : " + permanentAdopter.getAvailableMoney());
-        permanentAdopter.feedAnimal(wetAnimalFood);
-        System.out.println("Temporary adopter available money after feeding wet food : " + permanentAdopter.getAvailableMoney());
-        System.out.println("Wet food stock availability : " + wetAnimalFood.getStockAvailability());
+            fetita.playWithAnimal();
+            dog.play();
+
+            dog.walk();
+            fetita.goForAWalkWithAnimal();
+
+            fetita.feedAnimal(lowCalorieDogFood);
+            dog.eat(lowCalorieDogFood);
+
+            dog.sleep();
+        }
+
+        System.out.println("Dog hunger level : " + dog.getHungerLevel());
+        System.out.println("Dog health level : " + dog.getHealthLevel());
+        System.out.println("Dog state of mind level : " + dog.getStateOfMindLevel());
+        System.out.println("Dog weight : " + dog.getWeight());
     }
+
 }

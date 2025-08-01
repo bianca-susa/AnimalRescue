@@ -15,4 +15,11 @@ public class PermanentAdopter extends Adopter{
     public void feedAnimal() {
         System.out.println("Permanent adopter feeds animal.");
     }
+
+    @Override
+    public void goForAWalkWithAnimal() {
+        System.out.println("Permanent adopter goes for a walk with animal.");
+    }
+
+
 }

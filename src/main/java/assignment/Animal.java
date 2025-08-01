@@ -2,8 +2,9 @@ package assignment;
 
 public abstract class Animal {
     private String name;
+    private String breed;
     private int age;
-    private int weight;
+    private float weight;
     private int healthLevel;
     private int hungerLevel;
     private int stateOfMindLevel;
@@ -68,6 +69,7 @@ public abstract class Animal {
 
     public void eat(AnimalFood animalFood)
     {
+        System.out.println("Animal eats.");
         if(animalFood.isExpired())
         {
             this.decreaseHealthLevel();
@@ -77,6 +79,9 @@ public abstract class Animal {
         {
             this.decreaseHungerLevel();
             this.increaseStateOfMindLevel();
+            if(animalFood.getCalories() >= 200)
+                this.weight += 0.3;
+            else this.weight += 0.1;
         }
     }
 
@@ -90,6 +95,14 @@ public abstract class Animal {
         this.name = newName;
     }
 
+    public String getBreed() {
+        return breed;
+    }
+
+    public void setBreed(String breed) {
+        this.breed = breed;
+    }
+
     public int getAge() {
         return age;
     }
@@ -98,11 +111,11 @@ public abstract class Animal {
         this.age = newAge;
     }
 
-    public int getWeight() {
+    public float getWeight() {
         return weight;
     }
 
-    public void setWeight(int newWeight) {
+    public void setWeight(float newWeight) {
         this.weight = newWeight;
     }
 

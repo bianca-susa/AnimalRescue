@@ -8,6 +8,7 @@ public abstract class AnimalFood {
     private String name;
     private int price;
     private int quantity;
+    private int calories;
     private Date expirationDate;
     private int stockAvailability;
 
@@ -57,6 +58,14 @@ public abstract class AnimalFood {
 
     public void setQuantity(int newQuantity) {
         this.quantity = newQuantity;
+    }
+
+    public int getCalories() {
+        return calories;
+    }
+
+    public void setCalories(int calories) {
+        this.calories = calories;
     }
 
     public Date getExpirationDate() {

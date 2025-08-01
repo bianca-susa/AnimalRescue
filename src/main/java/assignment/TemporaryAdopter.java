@@ -15,4 +15,9 @@ public class TemporaryAdopter extends Adopter{
     public void feedAnimal() {
         System.out.println("Temporary adopter feeds animal.");
     }
+
+    @Override
+    public void goForAWalkWithAnimal() {
+        System.out.println("Temporary adopter goes for a walk with animal.");
+    }
 }

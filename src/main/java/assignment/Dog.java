@@ -26,4 +26,11 @@ public class Dog extends Animal{
         }
         else System.out.println("Vet cannot consult dog.");
     }
+
+    public void walk()
+    {
+        increaseStateOfMindLevel();
+        this.setWeight(this.getWeight() - 0.1f);
+        System.out.println("Go to a walk outside.");
+    }
 }
