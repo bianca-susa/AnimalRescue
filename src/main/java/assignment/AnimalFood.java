@@ -4,7 +4,7 @@ import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.Date;
 
-public class AnimalFood {
+public abstract class AnimalFood {
     private String name;
     private int price;
     private int quantity;
@@ -33,10 +33,7 @@ public class AnimalFood {
         return this.expirationDate.toInstant().isBefore(Instant.now());
     }
 
-    public void displayInfo()
-    {
-        System.out.println("Info about animal food.");
-    }
+    public abstract void displayInfo();
 
     public String getName() {
         return name;

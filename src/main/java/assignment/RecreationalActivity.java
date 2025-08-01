@@ -1,6 +1,6 @@
 package assignment;
 
-public class RecreationalActivity {
+public abstract class RecreationalActivity {
     private String name;
 
     public RecreationalActivity()
@@ -11,10 +11,7 @@ public class RecreationalActivity {
         this.name = name;
     }
 
-    public void startActivity()
-    {
-        System.out.println("Start recreational activity.");
-    }
+    public abstract void startActivity();
 
     public String getName() {
         return name;

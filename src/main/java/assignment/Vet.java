@@ -1,6 +1,6 @@
 package assignment;
 
-public class Vet {
+public abstract class Vet {
     private String name;
     private String specialization;
 
@@ -13,10 +13,7 @@ public class Vet {
         this.specialization = specialization;
     }
 
-    public void consultAnimal()
-    {
-        System.out.println("Vet consults animal.");
-    }
+    public abstract void consultAnimal();
 
     public String getName() {
         return name;

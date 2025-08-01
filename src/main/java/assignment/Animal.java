@@ -1,6 +1,6 @@
 package assignment;
 
-public class Animal {
+public abstract class Animal {
     private String name;
     private int age;
     private int weight;
@@ -24,20 +24,11 @@ public class Animal {
         this.favoriteRecreationalActivity = favoriteRecreationalActivity;
     }
 
-    public void sleep()
-    {
-        System.out.println("Animal sleeps.");
-    }
+    public abstract void sleep();
 
-    public void eat()
-    {
-        System.out.println("Animal eats.");
-    }
+    public abstract void eat();
 
-    public void play()
-    {
-        System.out.println("Animal plays.");
-    }
+    public abstract void play();
 
     public String getName() {
         return name;

@@ -1,6 +1,6 @@
 package assignment;
 
-public class Adopter {
+public abstract class Adopter {
     private String name;
     private int availableMoney;
 
@@ -12,20 +12,11 @@ public class Adopter {
         this.availableMoney = availableMoney;
     }
 
-    public void adoptAnimal()
-    {
-        System.out.println("Adopter adopts animal.");
-    }
+    public abstract void adoptAnimal();
 
-    public void playWithAnimal()
-    {
-        System.out.println("Adopter plays with animal.");
-    }
+    public abstract void playWithAnimal();
 
-    public void feedAnimal()
-    {
-        System.out.println("Adopter feeds animal.");
-    }
+    public abstract void feedAnimal();
     public String getName() {
         return name;
     }
