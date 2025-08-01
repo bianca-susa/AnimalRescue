@@ -11,6 +11,11 @@ public class RecreationalActivity {
         this.name = name;
     }
 
+    public void startActivity()
+    {
+        System.out.println("Start activity.");
+    }
+
     public String getName() {
         return name;
     }

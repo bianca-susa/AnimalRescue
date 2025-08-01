@@ -1,5 +1,7 @@
 package assignment;
 
+import java.time.Instant;
+import java.time.LocalDateTime;
 import java.util.Date;
 
 public class AnimalFood {
@@ -19,6 +21,21 @@ public class AnimalFood {
         this.quantity = quantity;
         this.expirationDate = expirationDate;
         this.stockAvailability = stockAvailability;
+    }
+
+    public boolean isAvailable()
+    {
+        return stockAvailability > 0;
+    }
+
+    public boolean isExpired()
+    {
+        return this.expirationDate.toInstant().isBefore(Instant.now());
+    }
+
+    public void displayInfo()
+    {
+        System.out.println("Info about animal food.");
     }
 
     public String getName() {

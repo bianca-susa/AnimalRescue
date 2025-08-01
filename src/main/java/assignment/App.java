@@ -4,43 +4,71 @@ import java.util.Date;
 
 public class App {
     public static void main(String[] args) {
-        Adopter adopter = new Adopter("Adopter1", 1000);
-        Animal animal = new Animal("Animal1", 10, 10, 5, 9 , "favoriteFood1", "favoriteActivity1");
-        AnimalFood animalFood = new AnimalFood("animalFood1", 100, 500, new Date("08/09/2027"), 12);
-        RecreationalActivity recreationalActivity = new RecreationalActivity("recreationalActivity1");
-        Vet vet = new Vet("vet1", "specialization1");
-        Game game = new Game(adopter, animal, vet);
+        Dog dog = new Dog();
+        dog.setName("Buddy");
+        dog.setAge(10);
+        dog.setWeight(15);
+        dog.setFavoriteFood("Buddy's favorite food");
+        dog.setFavoriteRecreationalActivity("Buddy's favorite recreational activity.");
+        dog.setHealthLevel(10);
+        dog.setHungerLevel(5);
+        dog.setStateOfMindLevel(9);
 
-        Adopter adopter1 = new Adopter();
-        adopter1.setName("adopter1Name");
-        adopter1.setAvailableMoney(2500);
+        dog.sleep(); dog.eat(); dog.play();
 
-        Animal animal1 = new Animal();
-        animal1.setName("animal1Name");
-        animal1.setAge(5);
-        animal1.setHealthLevel(9);
-        animal1.setHungerLevel(3);
-        animal1.setStateOfMindLevel(8);
-        animal1.setFavoriteFood("favoriteFood1");
-        animal1.setFavoriteRecreationalActivity("favoriteActivity1");
+        Cat cat = new Cat();
+        cat.setName("Toto");
+        cat.setAge(5);
+        cat.setWeight(7);
+        cat.setFavoriteFood("Toto's favorite food");
+        cat.setFavoriteRecreationalActivity("Toto's favorite recreational activity.");
+        cat.setHealthLevel(10);
+        cat.setHungerLevel(8);
+        cat.setStateOfMindLevel(10);
 
-        AnimalFood animalFood1 = new AnimalFood();
-        animalFood1.setName("animalFood1Name");
-        animalFood1.setPrice(250);
-        animalFood1.setQuantity(1000);
-        animalFood1.setExpirationDate(new Date("07/08/2030"));
-        animalFood1.setStockAvailability(10);
+        cat.sleep(); cat.eat(); cat.play();
 
-        RecreationalActivity recreationalActivity1 = new RecreationalActivity();
-        recreationalActivity1.setName("recreationalActivity1Name");
+        Duck duck = new Duck();
+        duck.sleep(); duck.eat(); duck.play();
 
-        Vet vet1 = new Vet();
-        vet1.setName("vet1Name");
-        vet1.setSpecialization("specialization1");
+        DryAnimalFood dryAnimalFood = new DryAnimalFood();
+        dryAnimalFood.setExpirationDate(new Date("07/07/2026"));
+        dryAnimalFood.isExpired();
+        dryAnimalFood.setStockAvailability(0);
+        dryAnimalFood.isAvailable();
 
-        Game game1 = new Game();
-        game1.setAdopter(adopter1);
-        game1.setAnimal(animal1);
-        game1.setVet(vet1);
+        WetAnimalFood wetAnimalFood = new WetAnimalFood();
+        wetAnimalFood.setExpirationDate(new Date("03/02/2020"));
+        wetAnimalFood.isExpired();
+        wetAnimalFood.setStockAvailability(9);
+        wetAnimalFood.isAvailable();
+
+        TemporaryAdopter temporaryAdopter = new TemporaryAdopter();
+        temporaryAdopter.setName("John");
+        temporaryAdopter.adoptAnimal();
+        temporaryAdopter.feedAnimal();
+        temporaryAdopter.playWithAnimal();
+
+        PermanentAdopter permanentAdopter = new PermanentAdopter();
+        permanentAdopter.setName("Jack");
+        permanentAdopter.adoptAnimal();
+        permanentAdopter.feedAnimal();
+        permanentAdopter.playWithAnimal();
+
+        InternVet internVet = new InternVet();
+        internVet.setName("Mary");
+        internVet.setSpecialization("canine");
+        internVet.consultAnimal();
+
+        SeniorVet seniorVet = new SeniorVet();
+        seniorVet.setName("Anna");
+        seniorVet.setSpecialization("feline");
+        seniorVet.consultAnimal();
+
+        IndoorRecreationalActivity indoorRecreationalActivity = new IndoorRecreationalActivity();
+        indoorRecreationalActivity.setName("Indoor fetch");
+
+        OutdoorRecreationalActivity outdoorRecreationalActivity = new OutdoorRecreationalActivity();
+        outdoorRecreationalActivity.setName("Obstacle course");
     }
 }

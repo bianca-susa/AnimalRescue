@@ -13,6 +13,11 @@ public class Vet {
         this.specialization = specialization;
     }
 
+    public void consultAnimal()
+    {
+        System.out.println("Vet consults animal.");
+    }
+
     public String getName() {
         return name;
     }

@@ -3,6 +3,7 @@ package assignment;
 public class Animal {
     private String name;
     private int age;
+    private int weight;
     private int healthLevel;
     private int hungerLevel;
     private int stateOfMindLevel;
@@ -23,6 +24,21 @@ public class Animal {
         this.favoriteRecreationalActivity = favoriteRecreationalActivity;
     }
 
+    public void sleep()
+    {
+        System.out.println("Animal sleeps.");
+    }
+
+    public void eat()
+    {
+        System.out.println("Animal eats.");
+    }
+
+    public void play()
+    {
+        System.out.println("Animal plays.");
+    }
+
     public String getName() {
         return name;
     }
@@ -37,6 +53,14 @@ public class Animal {
 
     public void setAge(int newAge) {
         this.age = newAge;
+    }
+
+    public int getWeight() {
+        return weight;
+    }
+
+    public void setWeight(int newWeight) {
+        this.weight = newWeight;
     }
 
     public int getHealthLevel() {

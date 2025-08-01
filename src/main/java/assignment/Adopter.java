@@ -12,6 +12,20 @@ public class Adopter {
         this.availableMoney = availableMoney;
     }
 
+    public void adoptAnimal()
+    {
+        System.out.println("Adopter adopts animal.");
+    }
+
+    public void playWithAnimal()
+    {
+        System.out.println("Adopter plays with animal.");
+    }
+
+    public void feedAnimal()
+    {
+        System.out.println("Adopter feeds animal.");
+    }
     public String getName() {
         return name;
     }
