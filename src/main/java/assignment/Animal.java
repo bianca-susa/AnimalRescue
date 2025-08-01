@@ -30,6 +30,58 @@ public abstract class Animal {
 
     public abstract void play();
 
+    public void decreaseHealthLevel()
+    {
+        if(this.healthLevel > 0)
+            healthLevel--;
+    }
+
+    public void decreaseStateOfMindLevel()
+    {
+        if(this.stateOfMindLevel > 0)
+            stateOfMindLevel--;
+    }
+
+    public void decreaseHungerLevel()
+    {
+        if(this.hungerLevel > 0)
+            hungerLevel--;
+    }
+
+    public void increaseHealthLevel()
+    {
+        if(this.healthLevel < 10)
+            healthLevel++;
+    }
+
+    public void increaseStateOfMindLevel()
+    {
+        if(this.stateOfMindLevel < 10)
+            stateOfMindLevel++;
+    }
+
+    public void increaseHungerLevel()
+    {
+        if(this.hungerLevel < 10)
+            hungerLevel++;
+    }
+
+    public void eat(AnimalFood animalFood)
+    {
+        if(animalFood.isExpired())
+        {
+            this.decreaseHealthLevel();
+            this.decreaseStateOfMindLevel();
+        }
+        else
+        {
+            this.decreaseHungerLevel();
+            this.increaseStateOfMindLevel();
+        }
+    }
+
+    public abstract void goToVet(Vet vet);
+
     public String getName() {
         return name;
     }

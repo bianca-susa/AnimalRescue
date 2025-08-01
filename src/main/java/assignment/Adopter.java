@@ -17,6 +17,20 @@ public abstract class Adopter {
     public abstract void playWithAnimal();
 
     public abstract void feedAnimal();
+
+    public void feedAnimal(AnimalFood animalFood)
+    {
+        if(animalFood.getStockAvailability() > 0)
+        {
+            int newAvailableMoney = this.availableMoney - animalFood.getPrice();
+            if(newAvailableMoney >= 0)
+            {
+                this.setAvailableMoney(newAvailableMoney);
+                animalFood.setStockAvailability(animalFood.getStockAvailability() - 1);
+            }
+            else System.out.println("Cannot feed animal.");
+        }
+    }
     public String getName() {
         return name;
     }

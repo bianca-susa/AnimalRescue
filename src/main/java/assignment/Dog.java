@@ -15,4 +15,15 @@ public class Dog extends Animal{
     public void play() {
         System.out.println("Dog plays.");
     }
+
+    @Override
+    public void goToVet(Vet vet)
+    {
+        if(vet.getSpecialization().equals("canine"))
+        {
+            vet.consultAnimal();
+            increaseHealthLevel();
+        }
+        else System.out.println("Vet cannot consult dog.");
+    }
 }
