@@ -9,6 +9,10 @@ public class Animal {
     private String favoriteFood;
     private String favoriteRecreationalActivity;
 
+    public Animal()
+    {
+
+    }
     public Animal(String name, int age, int healthLevel, int hungerLevel, int stateOfMindLevel, String favoriteFood, String favoriteRecreationalActivity) {
         this.name = name;
         this.age = age;
@@ -19,4 +23,59 @@ public class Animal {
         this.favoriteRecreationalActivity = favoriteRecreationalActivity;
     }
 
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String newName) {
+        this.name = newName;
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    public void setAge(int newAge) {
+        this.age = newAge;
+    }
+
+    public int getHealthLevel() {
+        return healthLevel;
+    }
+
+    public void setHealthLevel(int newHealthLevel) {
+        this.healthLevel = newHealthLevel;
+    }
+
+    public int getHungerLevel() {
+        return hungerLevel;
+    }
+
+    public void setHungerLevel(int newHungerLevel) {
+        this.hungerLevel = newHungerLevel;
+    }
+
+    public int getStateOfMindLevel() {
+        return stateOfMindLevel;
+    }
+
+    public void setStateOfMindLevel(int newStateOfMindLevel) {
+        this.stateOfMindLevel = newStateOfMindLevel;
+    }
+
+    public String getFavoriteFood() {
+        return favoriteFood;
+    }
+
+    public void setFavoriteFood(String newFavoriteFood) {
+        this.favoriteFood = newFavoriteFood;
+    }
+
+    public String getFavoriteRecreationalActivity() {
+        return favoriteRecreationalActivity;
+    }
+
+    public void setFavoriteRecreationalActivity(String newFavoriteRecreationalActivity) {
+        this.favoriteRecreationalActivity = newFavoriteRecreationalActivity;
+    }
 }
