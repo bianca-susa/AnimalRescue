@@ -1,9 +1,13 @@
 package assignment;
 
 import java.util.Date;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
 
 public class App {
     public static void main(String[] args) {
+        Animal animal = new Animal();
+        animal.eat(); animal.sleep(); animal.play();
+
         Dog dog = new Dog();
         dog.setName("Buddy");
         dog.setAge(10);
@@ -31,17 +35,27 @@ public class App {
         Duck duck = new Duck();
         duck.sleep(); duck.eat(); duck.play();
 
+        AnimalFood animalFood = new AnimalFood();
+        animalFood.displayInfo();
+
         DryAnimalFood dryAnimalFood = new DryAnimalFood();
         dryAnimalFood.setExpirationDate(new Date("07/07/2026"));
         dryAnimalFood.isExpired();
         dryAnimalFood.setStockAvailability(0);
         dryAnimalFood.isAvailable();
+        dryAnimalFood.displayInfo();
 
         WetAnimalFood wetAnimalFood = new WetAnimalFood();
         wetAnimalFood.setExpirationDate(new Date("03/02/2020"));
         wetAnimalFood.isExpired();
         wetAnimalFood.setStockAvailability(9);
         wetAnimalFood.isAvailable();
+        wetAnimalFood.displayInfo();
+
+        Adopter adopter = new Adopter();
+        adopter.adoptAnimal();
+        adopter.feedAnimal();
+        adopter.playWithAnimal();
 
         TemporaryAdopter temporaryAdopter = new TemporaryAdopter();
         temporaryAdopter.setName("John");
@@ -55,6 +69,9 @@ public class App {
         permanentAdopter.feedAnimal();
         permanentAdopter.playWithAnimal();
 
+        Vet vet = new Vet();
+        vet.consultAnimal();
+
         InternVet internVet = new InternVet();
         internVet.setName("Mary");
         internVet.setSpecialization("canine");
@@ -65,10 +82,15 @@ public class App {
         seniorVet.setSpecialization("feline");
         seniorVet.consultAnimal();
 
+        RecreationalActivity recreationalActivity = new RecreationalActivity();
+        recreationalActivity.startActivity();
+
         IndoorRecreationalActivity indoorRecreationalActivity = new IndoorRecreationalActivity();
         indoorRecreationalActivity.setName("Indoor fetch");
+        indoorRecreationalActivity.startActivity();
 
         OutdoorRecreationalActivity outdoorRecreationalActivity = new OutdoorRecreationalActivity();
         outdoorRecreationalActivity.setName("Obstacle course");
+        outdoorRecreationalActivity.startActivity();
     }
 }

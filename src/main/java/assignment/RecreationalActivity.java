@@ -13,7 +13,7 @@ public class RecreationalActivity {
 
     public void startActivity()
     {
-        System.out.println("Start activity.");
+        System.out.println("Start recreational activity.");
     }
 
     public String getName() {
